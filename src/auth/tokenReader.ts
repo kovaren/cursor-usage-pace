@@ -208,7 +208,9 @@ function finalizeValue(raw: string): string {
 /**
  * VS Code stores `ItemTable.value` as a TEXT column. Some keys hold raw
  * strings, others hold JSON-encoded strings (i.e. with surrounding quotes).
- * Normalize so callers always get the JWT itself.
+ * Normalize so callers get the stored token itself: a JWT on older Cursor
+ * versions, or a `cursor-safe-storage:v1:` value on Cursor 3.27+, which
+ * `decryptStoredToken` in `safeStorage.ts` turns back into the JWT.
  */
 function parseStoredValue(raw: string): string {
   const trimmed = raw.trim();

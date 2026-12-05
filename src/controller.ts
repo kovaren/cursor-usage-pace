@@ -1,6 +1,7 @@
 import * as crypto from "crypto";
 import * as vscode from "vscode";
 import { buildSessionCookieValue } from "./auth/jwt";
+import { decryptStoredToken, isSafeStorageValue } from "./auth/safeStorage";
 import { resolveStateDbPath } from "./auth/statePath";
 import {
   TokenReadError,
@@ -147,8 +148,9 @@ export class PaceController implements vscode.Disposable {
     );
 
     let token: string;
+    let dbPath: string;
     try {
-      const dbPath = resolveStateDbPath(cfg.stateDbPath);
+      dbPath = resolveStateDbPath(cfg.stateDbPath);
       this.logger.log(`Reading token from ${dbPath}`);
       const result = readAccessTokenWithStrategy(dbPath, {
         log: (msg) => this.logger.log(`  ${msg}`),
@@ -176,6 +178,27 @@ export class PaceController implements vscode.Disposable {
       }
       this.scheduleNext(cfg.refreshIntervalMs);
       return;
+    }
+
+    // Cursor 3.27+ stores the token encrypted at rest. The fingerprint above
+    // is taken from the stored value so the focus check, which never
+    // decrypts, compares like with like.
+    if (isSafeStorageValue(token)) {
+      try {
+        token = await decryptStoredToken(token, {
+          dbPath,
+          log: (msg) => this.logger.log(`  ${msg}`),
+        });
+      } catch (err) {
+        const message = (err as Error).message ?? String(err);
+        this.logger.recordError(
+          `Could not decrypt access token: ${message}`,
+          (err as Error & { cause?: unknown }).cause,
+        );
+        this.renderError(message);
+        this.scheduleNext(cfg.refreshIntervalMs);
+        return;
+      }
     }
 
     let cookieValue: string;

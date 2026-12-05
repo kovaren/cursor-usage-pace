@@ -2,7 +2,7 @@
   "name": "cursor-usage-pace",
   "displayName": "Cursor Usage Pace",
   "description": "Shows whether you are ahead or behind on your Cursor quota compared to a linear burn rate.",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "publisher": "ivan-kovarin",
   "license": "MIT",
   "repository": {

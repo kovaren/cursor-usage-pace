@@ -20,6 +20,16 @@ vi.mock("./auth/tokenReader", async () => {
   };
 });
 
+vi.mock("./auth/safeStorage", async () => {
+  const actual = await vi.importActual<typeof import("./auth/safeStorage")>(
+    "./auth/safeStorage",
+  );
+  return {
+    ...actual,
+    decryptStoredToken: vi.fn(),
+  };
+});
+
 vi.mock("./api/usageClient", async () => {
   const actual = await vi.importActual<typeof import("./api/usageClient")>(
     "./api/usageClient",
@@ -32,11 +42,13 @@ vi.mock("./api/usageClient", async () => {
 
 import { readAccessTokenWithStrategy } from "./auth/tokenReader";
 import { fetchUsageSummary } from "./api/usageClient";
+import { SafeStorageError, decryptStoredToken } from "./auth/safeStorage";
 
 const mockReadToken = readAccessTokenWithStrategy as unknown as ReturnType<
   typeof vi.fn
 >;
 const mockFetch = fetchUsageSummary as unknown as ReturnType<typeof vi.fn>;
+const mockDecrypt = decryptStoredToken as unknown as ReturnType<typeof vi.fn>;
 
 const SUMMARY: UsageSummary = {
   billingCycle: {
@@ -127,6 +139,7 @@ const FAKE_TOKEN = makeFakeJwt("user_test_123");
 beforeEach(() => {
   mockReadToken.mockReset();
   mockFetch.mockReset();
+  mockDecrypt.mockReset();
 });
 
 describe("PaceController — sign-out path", () => {
@@ -480,6 +493,79 @@ describe("PaceController — tooltip tick", () => {
 
     expect(harness.bar.states.length).toBe(before);
     expect(harness.bar.last?.kind).toBe("error");
+
+    harness.controller.dispose();
+  });
+});
+
+describe("PaceController — encrypted token (Cursor 3.27+)", () => {
+  const ENCRYPTED = "cursor-safe-storage:v1:djEwAAAA";
+
+  it("decrypts the stored token and sends the JWT in the session cookie", async () => {
+    const harness = makeHarness();
+    mockReadToken.mockReturnValue({ token: ENCRYPTED, strategy: "sqlite3-cli" });
+    mockDecrypt.mockResolvedValue(FAKE_TOKEN);
+    mockFetch.mockResolvedValue({ ok: true, summary: SUMMARY });
+
+    await harness.controller.refresh();
+    await flushPromises();
+
+    expect(mockDecrypt).toHaveBeenCalledWith(
+      ENCRYPTED,
+      expect.objectContaining({ dbPath: expect.any(String) }),
+    );
+    expect(mockFetch).toHaveBeenCalledWith(
+      expect.objectContaining({ cookieValue: `user_test_123::${FAKE_TOKEN}` }),
+    );
+    expect(harness.bar.last?.kind).toBe("data");
+
+    harness.controller.dispose();
+  });
+
+  it("does not try to decrypt a plain (legacy) token", async () => {
+    const harness = makeHarness();
+    mockReadToken.mockReturnValue({ token: FAKE_TOKEN, strategy: "sqlite3-cli" });
+    mockFetch.mockResolvedValue({ ok: true, summary: SUMMARY });
+
+    await harness.controller.refresh();
+    await flushPromises();
+
+    expect(mockDecrypt).not.toHaveBeenCalled();
+    expect(harness.bar.last?.kind).toBe("data");
+
+    harness.controller.dispose();
+  });
+
+  it("shows an error, not signed-out, and keeps the cache when decryption fails", async () => {
+    const harness = makeHarness({ fetchedAtMs: Date.now() - 60_000 });
+    mockReadToken.mockReturnValue({ token: ENCRYPTED, strategy: "sqlite3-cli" });
+    mockDecrypt.mockRejectedValue(new SafeStorageError("Keychain denied"));
+
+    await harness.controller.refresh();
+    await flushPromises();
+
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(harness.bar.last?.kind).toBe("error");
+    expect(harness.cache.read()).toBeDefined();
+
+    harness.controller.dispose();
+  });
+
+  it("focus check compares stored values, so it does not loop after a decrypted refresh", async () => {
+    const harness = makeHarness();
+    mockReadToken.mockReturnValue({ token: ENCRYPTED, strategy: "sqlite3-cli" });
+    mockDecrypt.mockResolvedValue(FAKE_TOKEN);
+    mockFetch.mockResolvedValue({ ok: true, summary: SUMMARY });
+
+    await harness.controller.refresh();
+    await flushPromises();
+    mockFetch.mockClear();
+
+    harness.controller.checkForAuthChange();
+    await flushPromises();
+
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(mockDecrypt).toHaveBeenCalledTimes(1);
 
     harness.controller.dispose();
   });
