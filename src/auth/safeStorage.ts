@@ -21,7 +21,7 @@ import { ExecFileException, execFile } from "child_process";
  *            protected with DPAPI for the current user.
  * - Linux:   AES-128-CBC, IV = 16 spaces, PBKDF2 with 1 iteration. `v10`
  *            uses the fixed password "peanuts" (no keyring available);
- *            `v11` uses the password Cursor stored in the Secret Service
+ *            `v11` uses the password Grok Build stored in the Secret Service
  *            keyring.
  */
 export const SAFE_STORAGE_PREFIX = "cursor-safe-storage:v1:";
@@ -81,7 +81,7 @@ export function isSafeStorageValue(value: string): boolean {
 
 /**
  * Decrypts a `cursor-safe-storage:v1:` value. Values without the prefix
- * (older Cursor versions) are returned unchanged.
+ * (older Grok Build versions) are returned unchanged.
  */
 export async function decryptStoredToken(
   value: string,
@@ -117,7 +117,7 @@ export async function decryptStoredToken(
     log("Access token decrypted");
     return plain;
   } catch (err) {
-    // The key may have changed (e.g. Cursor reinstalled); fetch it again
+    // The key may have changed (e.g. Grok Build reinstalled); fetch it again
     // on the next refresh.
     keyCache.delete(cacheKey);
     throw new SafeStorageError(
@@ -288,7 +288,7 @@ async function getLinuxKeyringPassword(runCommand: RunCommand): Promise<string> 
     }
   }
   throw new SafeStorageError(
-    `Could not read Cursor's password from the Secret Service keyring ` +
+    `Could not read Grok Build's password from the Secret Service keyring ` +
       `(needs \`secret-tool\` from libsecret-tools). ${errors.join("; ")}`,
   );
 }

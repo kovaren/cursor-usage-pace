@@ -74,3 +74,21 @@ describe("buildPaceModel — isStale", () => {
     expect(model.fetchedAtMs).toBe(fetchedAtMs);
   });
 });
+
+describe("buildPaceModel — track names", () => {
+  it("labels the tracks with Grok Build's own pool names", () => {
+    const model = buildPaceModel({
+      summary,
+      fetchedAtMs: nowMs,
+      nowMs,
+      show: "auto+api",
+      staleAfterMs: STALE_AFTER_MS,
+    });
+    expect(
+      model.tracks.map((t) => [t.label, t.shortLabel, t.pace.actualPct]),
+    ).toEqual([
+      ["Cursor Models", "Cursor", 12],
+      ["Other Models", "Other", 38],
+    ]);
+  });
+});

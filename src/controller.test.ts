@@ -325,7 +325,7 @@ describe("PaceController — offline / cache fallback", () => {
       ok: false,
       reason: "unauthorized",
       status: 401,
-      message: "Cursor rejected the session token. Try signing back in.",
+      message: "Grok Build rejected the session token. Try signing back in.",
     } satisfies UsageFetchResult);
 
     await harness.controller.refresh();

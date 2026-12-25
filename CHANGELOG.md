@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Cursor is now called Grok Build, so the extension is now "Grok Build Usage Pace". Your settings and keyboard shortcuts keep working: the `cursorUsagePace.*` names are unchanged.
+- The usage tracks now use Grok Build's own names: "Auto + Composer" is now "Cursor Models", and "API" is now "Other Models". The status bar shows them as `Cursor` and `Other`.
+
 ## 0.4.2
 
 ### Fixed

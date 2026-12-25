@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Offline smoke check: exercises the real token-discovery and cookie-build
- * pipeline against the user's actual Cursor SQLite database, without making
+ * pipeline against the user's actual Grok Build SQLite database, without making
  * any network calls and without printing token or cookie values. Run after
  * `npm run compile`:
  *   node scripts/smokeOffline.js
@@ -29,7 +29,7 @@ function main() {
   const dbPath = resolveStateDbPath(overridePath);
   const defaultPath = getDefaultCursorStateDbPath();
 
-  console.log("Cursor Usage Pace — offline smoke check");
+  console.log("Grok Build Usage Pace — offline smoke check");
   console.log("---------------------------------------");
   console.log(`Default state-db path: ${defaultPath}`);
   console.log(`Resolved path:         ${dbPath}`);
@@ -67,7 +67,7 @@ function main() {
   console.log("OK — token discovery and cookie construction succeeded.");
   console.log("");
   console.log("Next steps:");
-  console.log("  • Press F5 in Cursor with this folder open to run the");
+  console.log("  • Press F5 in Grok Build with this folder open to run the");
   console.log("    Extension Development Host and see the live status bar.");
   console.log("  • Or build a vsix: `npm install -g @vscode/vsce && vsce package`.");
   return 0;

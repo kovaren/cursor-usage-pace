@@ -25,7 +25,7 @@ export function buildPaceTooltip(
   const cycleEnd = formatDate(model.cycleEndMs);
   const elapsedPct = formatPercent(model.elapsedFraction * 100);
 
-  md.appendMarkdown(`**Cursor Usage Pace**\n\n`);
+  md.appendMarkdown(`**Grok Build Usage Pace**\n\n`);
   md.appendMarkdown(
     `Cycle: **${cycleStart} → ${cycleEnd}** · ${elapsedPct} time elapsed · **${model.daysRemaining} day${
       model.daysRemaining === 1 ? "" : "s"
@@ -62,9 +62,9 @@ export function buildSignedOutTooltip(
 ): vscode.MarkdownString {
   const md = new vscode.MarkdownString(undefined, true);
   md.isTrusted = true;
-  md.appendMarkdown(`**Cursor Usage Pace**\n\n`);
+  md.appendMarkdown(`**Grok Build Usage Pace**\n\n`);
   md.appendMarkdown(
-    `Sign in to Cursor to see your usage pace.\n\n`,
+    `Sign in to Grok Build to see your usage pace.\n\n`,
   );
   md.appendMarkdown(
     `[Refresh](command:${commands.refresh}) · [Logs](command:${commands.showLogs})\n`,
@@ -78,10 +78,10 @@ export function buildErrorTooltip(
 ): vscode.MarkdownString {
   const md = new vscode.MarkdownString(undefined, true);
   md.isTrusted = true;
-  md.appendMarkdown(`**Cursor Usage Pace — couldn't refresh**\n\n`);
+  md.appendMarkdown(`**Grok Build Usage Pace — couldn't refresh**\n\n`);
   md.appendCodeblock(message, "text");
   md.appendMarkdown(
-    `\nThis usually means Cursor's usage endpoint is unreachable or has changed.\n\n`,
+    `\nThis usually means Grok Build's usage endpoint is unreachable or has changed.\n\n`,
   );
   md.appendMarkdown(
     `[Refresh](command:${commands.refresh}) · [Logs](command:${commands.showLogs})\n`,
@@ -139,7 +139,7 @@ const PACE_UNDER_COLOR = "#008000"; // green
 const PACE_OVER_COLOR = "#FFA500"; // orange
 
 // Sub-1% values are common right after a billing cycle resets, and rounding
-// them to whole percent makes the tooltip read "0%" while Cursor's own
+// them to whole percent makes the tooltip read "0%" while Grok Build's own
 // dashboard shows "1%". Show one decimal for small magnitudes so the user
 // can see what's actually going on.
 export function formatPercent(value: number): string {

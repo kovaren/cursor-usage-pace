@@ -4,10 +4,10 @@ import * as path from "path";
 const STATE_DB_RELATIVE_PARTS = ["User", "globalStorage", "state.vscdb"];
 
 /**
- * Returns the platform-specific path to Cursor's `state.vscdb` SQLite database.
+ * Returns the platform-specific path to Grok Build's `state.vscdb` SQLite database.
  *
- * Cursor uses VS Code's standard user-data layout, but rooted at a "Cursor"
- * directory rather than "Code". The database is what Cursor itself reads and
+ * Grok Build uses VS Code's standard user-data layout, but rooted at a "Cursor"
+ * directory rather than "Code". The database is what Grok Build itself reads and
  * writes for things like `cursorAuth/accessToken`.
  *
  * The returned path is not validated for existence; callers should handle

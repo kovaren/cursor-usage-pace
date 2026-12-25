@@ -45,7 +45,7 @@ beforeEach(() => {
 });
 
 describe("isSafeStorageValue", () => {
-  it("detects the Cursor safe-storage prefix", () => {
+  it("detects the Grok Build safe-storage prefix", () => {
     expect(isSafeStorageValue(`${SAFE_STORAGE_PREFIX}djEw`)).toBe(true);
     expect(isSafeStorageValue(JWT)).toBe(false);
   });

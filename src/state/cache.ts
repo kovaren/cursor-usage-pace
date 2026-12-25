@@ -28,7 +28,7 @@ export interface CachedSummary {
  * Persists the last successful usage-summary response so the status bar can
  * still show a useful value if the next refresh fails (offline, transient
  * 5xx, token rotation). Stored in `globalState` so it follows the user
- * across workspaces but stays inside Cursor's own user-data directory.
+ * across workspaces but stays inside Grok Build's own user-data directory.
  *
  * The raw API response is intentionally NOT cached — only the normalized
  * fields the UI needs.

@@ -41,11 +41,11 @@ export function decodeJwtPayload(jwt: string): JwtPayload {
 }
 
 /**
- * Builds the cookie value Cursor's web dashboard sends for the
+ * Builds the cookie value Grok Build's web dashboard sends for the
  * `WorkosCursorSessionToken` cookie: `<userId>::<jwt>`.
  *
- * The `userId` comes from the `sub` claim. Some Cursor JWTs prefix it with
- * an issuer slug like `auth0|user_xxx`; in that case Cursor uses the part
+ * The `userId` comes from the `sub` claim. Some Grok Build JWTs prefix it with
+ * an issuer slug like `auth0|user_xxx`; in that case Grok Build uses the part
  * after the pipe as the user id.
  */
 export function buildSessionCookieValue(jwt: string): string {

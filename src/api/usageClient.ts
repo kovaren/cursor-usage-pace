@@ -1,6 +1,6 @@
 /**
  * Client for `https://cursor.com/api/usage-summary` — the same endpoint
- * Cursor's own dashboard hits to render the Auto+Composer / API progress
+ * Grok Build's own dashboard hits to render the Cursor Models / Other Models progress
  * bars and the "Resets on …" plan card.
  *
  * This endpoint is undocumented and may change. We deliberately keep the
@@ -90,7 +90,7 @@ export async function fetchUsageSummary(
       ok: false,
       reason: "unauthorized",
       status: response.status,
-      message: "Cursor rejected the session token. Try signing back in.",
+      message: "Grok Build rejected the session token. Try signing back in.",
     };
   }
 

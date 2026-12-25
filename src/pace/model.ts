@@ -27,8 +27,8 @@ export function buildPaceModel(input: BuildModelInput): PaceModel {
   const tracks: PaceTrack[] = [];
 
   const auto: PaceTrack = {
-    label: "Auto + Composer",
-    shortLabel: "Auto",
+    label: "Cursor Models",
+    shortLabel: "Cursor",
     pace: computePace({
       actualPct: input.summary.plan.autoPercentUsed,
       cycle,
@@ -36,8 +36,8 @@ export function buildPaceModel(input: BuildModelInput): PaceModel {
     }),
   };
   const api: PaceTrack = {
-    label: "API",
-    shortLabel: "API",
+    label: "Other Models",
+    shortLabel: "Other",
     pace: computePace({
       actualPct: input.summary.plan.apiPercentUsed,
       cycle,

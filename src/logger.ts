@@ -35,7 +35,7 @@ export class Logger {
   }
 
   // Captures the decoded JSON body so the *Show logs* view can surface what
-  // Cursor's `usage-summary` endpoint returned.
+  // Grok Build's `usage-summary` endpoint returned.
   // The body is sanitized through an allow-list before logging: only the
   // billing-cycle, plan, and on-demand usage fields are kept. Anything else
   // the endpoint returns (or may start returning) is dropped.

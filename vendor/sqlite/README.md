@@ -1,7 +1,7 @@
 # Bundled SQLite Tools
 
 This directory contains platform-specific `sqlite3` command-line binaries used
-to read Cursor's `state.vscdb` without shipping native Node modules.
+to read Grok Build's `state.vscdb` without shipping native Node modules.
 
 The binaries are downloaded from the official SQLite download page:
 

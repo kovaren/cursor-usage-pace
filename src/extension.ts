@@ -13,7 +13,7 @@ const DASHBOARD_URL = "https://cursor.com/dashboard/spending";
 export function activate(context: vscode.ExtensionContext): void {
   const version = (context.extension.packageJSON?.version as string) ?? "0.0.0";
 
-  const logger = new Logger("Cursor Usage Pace");
+  const logger = new Logger("Grok Build Usage Pace");
   const statusBar = new PaceStatusBar(COMMAND_REFRESH);
   const cache = new SummaryCache(context.globalState);
 

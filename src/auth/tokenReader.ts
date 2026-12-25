@@ -53,12 +53,12 @@ export interface ReadAccessTokenOptions {
 }
 
 /**
- * Reads `cursorAuth/accessToken` from Cursor's local SQLite database.
+ * Reads `cursorAuth/accessToken` from Grok Build's local SQLite database.
  *
  * Uses the sqlite3 CLI instead of a native Node module so a universal VSIX
  * does not depend on Electron/Node ABI-specific `.node` binaries.
  *
- * The whole thing is read-only so we never contend with Cursor's writer.
+ * The whole thing is read-only so we never contend with Grok Build's writer.
  */
 export function readAccessToken(
   dbPath: string,
@@ -73,7 +73,7 @@ export function readAccessTokenWithStrategy(
 ): ReadAccessTokenResult {
   if (!fs.existsSync(dbPath)) {
     throw new TokenReadError(
-      `Cursor state database not found at ${dbPath}`,
+      `Grok Build state database not found at ${dbPath}`,
       "dbMissing",
     );
   }
@@ -187,7 +187,7 @@ function readViaSqliteCli(dbPath: string, sqliteCli: string): string {
   const trimmed = stdout.trim();
   if (trimmed.length === 0) {
     throw new TokenReadError(
-      "Cursor access token not found. Sign in to Cursor and try again.",
+      "Grok Build access token not found. Sign in to Grok Build and try again.",
       "tokenMissing",
     );
   }
@@ -198,7 +198,7 @@ function finalizeValue(raw: string): string {
   const token = parseStoredValue(raw);
   if (!token || token.length === 0) {
     throw new TokenReadError(
-      "Cursor access token is empty. Sign in to Cursor and try again.",
+      "Grok Build access token is empty. Sign in to Grok Build and try again.",
       "tokenEmpty",
     );
   }
@@ -208,7 +208,7 @@ function finalizeValue(raw: string): string {
 /**
  * VS Code stores `ItemTable.value` as a TEXT column. Some keys hold raw
  * strings, others hold JSON-encoded strings (i.e. with surrounding quotes).
- * Normalize so callers get the stored token itself: a JWT on older Cursor
+ * Normalize so callers get the stored token itself: a JWT on older Grok Build
  * versions, or a `cursor-safe-storage:v1:` value on Cursor 3.27+, which
  * `decryptStoredToken` in `safeStorage.ts` turns back into the JWT.
  */
@@ -260,7 +260,7 @@ function buildAggregateMessage(
   errors: { strategy: ReadStrategy; error: Error }[],
 ): string {
   const lines = [
-    `Could not open Cursor state database at ${dbPath}.`,
+    `Could not open Grok Build state database at ${dbPath}.`,
     ...errors.map(
       ({ strategy, error }) => `  • ${strategy}: ${formatError(error)}`,
     ),

@@ -39,28 +39,28 @@ export class PaceStatusBar implements vscode.Disposable {
       100,
     );
     this.item.command = commandId;
-    this.item.name = "Cursor Usage Pace";
+    this.item.name = "Grok Build Usage Pace";
     this.item.show();
   }
 
   render(state: StatusBarState): void {
     switch (state.kind) {
       case "loading": {
-        this.item.tooltip = "Fetching Cursor usage…";
+        this.item.tooltip = "Fetching Grok Build usage…";
         if (state.preserveLabel && this.lastDataModel) {
           this.item.text = renderBody(this.lastDataModel, {
             refreshing: true,
           });
           this.item.backgroundColor = pickBackground(this.lastDataModel);
         } else {
-          this.item.text = "Cursor Usage Pace";
+          this.item.text = "Grok Build Usage Pace";
           this.item.backgroundColor = undefined;
         }
         break;
       }
       case "signedOut":
         this.lastDataModel = undefined;
-        this.item.text = "$(warning) Cursor Usage Pace";
+        this.item.text = "$(warning) Grok Build Usage Pace";
         this.item.tooltip = state.tooltip;
         this.item.backgroundColor = new vscode.ThemeColor(
           "statusBarItem.warningBackground",
@@ -68,7 +68,7 @@ export class PaceStatusBar implements vscode.Disposable {
         break;
       case "error":
         this.lastDataModel = undefined;
-        this.item.text = "$(warning) Cursor Usage Pace";
+        this.item.text = "$(warning) Grok Build Usage Pace";
         this.item.tooltip = state.tooltip;
         this.item.backgroundColor = new vscode.ThemeColor(
           "statusBarItem.warningBackground",
